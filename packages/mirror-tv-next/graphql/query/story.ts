@@ -46,7 +46,12 @@ export interface SinglePost {
   heroVideo?: {
     youtubeUrl: string | null
   } | null
-  heroImage: HeroImage | null
+  heroImage:
+    | (HeroImage & {
+        /** Original file dimensions, used for the hero image aspect ratio */
+        file?: { width?: number | null; height?: number | null } | null
+      })
+    | null
   heroCaption: string | null
   categories: {
     slug: string
@@ -103,6 +108,10 @@ const fetchStoryBySlug: TypedDocumentNode<
       }
       heroImage {
         ...heroImageFragment
+        file {
+          width
+          height
+        }
       }
       heroCaption
       briefApiData

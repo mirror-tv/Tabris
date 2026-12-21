@@ -28,8 +28,9 @@ const isFormatOld = (data: ImageData): data is ImageDataFormatOld => {
 
 const normalizeImageData = (imageData: ImageData) => {
   if (isFormatNew(imageData)) {
+    const file = imageData.file ?? imageData.imageFile
     const isGif =
-      imageData.file?.url?.toLowerCase().endsWith('.gif') ??
+      file?.url?.toLowerCase().endsWith('.gif') ??
       imageData.name?.toLowerCase().endsWith('.gif') ??
       false
     const { images, imagesWebP } = formateHeroImage({
@@ -42,8 +43,8 @@ const normalizeImageData = (imageData: ImageData) => {
       imagesWebP,
       alt: imageData.name || (imageData.desc ?? ''),
       description: imageData.desc ?? '',
-      width: imageData.file?.width ?? 16,
-      height: imageData.file?.height ?? 9,
+      width: file?.width || undefined,
+      height: file?.height || undefined,
       isFormat1: true,
     }
   }
@@ -63,8 +64,8 @@ const normalizeImageData = (imageData: ImageData) => {
       imagesWebP: undefined,
       alt: imageData.title || imageData.name,
       description: imageData.title,
-      width: imageData.original.width || 16,
-      height: imageData.original.height || 9,
+      width: imageData.original?.width || undefined,
+      height: imageData.original?.height || undefined,
       isFormat1: false,
     }
   }
@@ -74,8 +75,8 @@ const normalizeImageData = (imageData: ImageData) => {
     imagesWebP: undefined,
     alt: 'Image',
     description: '',
-    width: 16,
-    height: 9,
+    width: undefined,
+    height: undefined,
     isFormat1: false,
   }
 }
@@ -89,6 +90,9 @@ const ImageBlock = ({ data }: { data: ApiImageBlock }) => {
   }
 
   const normalizedData = normalizeImageData(imageData)
+  const { width, height } = normalizedData
+  const aspectRatioStyle =
+    width && height ? { aspectRatio: `${width} / ${height}` } : undefined
 
   return (
     <caption>
@@ -100,6 +104,7 @@ const ImageBlock = ({ data }: { data: ApiImageBlock }) => {
           // Article column: 24px side paddings on mobile, 600px above.
           sizes="(max-width: 767px) calc(100vw - 48px), 600px"
           className={styles.image}
+          style={aspectRatioStyle}
         />
       </div>
       {normalizedData.description && (
