@@ -92,18 +92,23 @@ export type ApiDataBlock =
   | ApiDataAudioV2Block
 export type ApiData = ApiDataBlock[]
 
-/** New image API format: id, file, name, resized, resizedWebp, desc */
+type ImageFieldOutput = {
+  url: string
+  width: number
+  height: number
+  __typename?: string
+}
+
+/** New image API format: id, file | imageFile, name, resized, resizedWebp, desc */
 type ImageDataFormatNew = {
   id: string
   url?: string
   desc?: string
   name: string
-  file: {
-    url: string
-    width: number
-    height: number
-    __typename?: string
-  }
+  /** Present when __typename is "Image" */
+  file?: ImageFieldOutput
+  /** Present when __typename is "Photo" */
+  imageFile?: ImageFieldOutput
   resized: {
     w480?: string
     w800?: string

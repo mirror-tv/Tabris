@@ -18,6 +18,9 @@ const ArticleHeroImageAndVideo: React.FC<ArticleHeroImageAndVideoProps> = (
 ) => {
   const { heroImage, title, heroCaption, style, heroVideo } = props
   const { images, imagesWebP } = formateHeroImage(heroImage ?? undefined)
+  const { width, height } = heroImage?.file ?? {}
+  const aspectRatioStyle =
+    width && height ? { aspectRatio: `${width} / ${height}` } : undefined
 
   return (
     <figure className={styles.heroCaptionWrapper}>
@@ -39,6 +42,7 @@ const ArticleHeroImageAndVideo: React.FC<ArticleHeroImageAndVideoProps> = (
             imagesWebP={imagesWebP}
             alt={title}
             priority
+            style={aspectRatioStyle}
             sizes="(max-width: 767px) 100vw, 600px"
           />
         </div>
